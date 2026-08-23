@@ -20,17 +20,19 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     ' STEP A1: Save production summary (row 3) to DB_production
     If oldDate <> "" Then
         dbRow = wsProd.Cells(wsProd.Rows.Count, 1).End(xlUp).Row + 1
+        If dbRow < 3 Then dbRow = 3
         wsProd.Cells(dbRow, 1).Value = oldDate
         wsProd.Cells(dbRow, 2).Value = oldShift
         wsProd.Range(wsProd.Cells(dbRow, 3), wsProd.Cells(dbRow, 22)).Value = _
             Range("W3:AN3").Value
     End If
 
-    ' STEP A2: Save every filled delay row (5-44) to DB_Delay
+    ' STEP A2: Save every filled delay row to DB_Delay
     If oldDate <> "" Then
         For r = FIRSTROW To LASTROW
             If Cells(r, "Q").Value <> "" Then
                 dbRow = wsDelay.Cells(wsDelay.Rows.Count, 1).End(xlUp).Row + 1
+                If dbRow < 4 Then dbRow = 4
                 wsDelay.Cells(dbRow, 1).Value = oldDate
                 wsDelay.Cells(dbRow, 2).Value = oldShift
                 wsDelay.Range(wsDelay.Cells(dbRow, 3), wsDelay.Cells(dbRow, 28)).Value = _
@@ -45,7 +47,7 @@ Private Sub Worksheet_Change(ByVal Target As Range)
 
     ' STEP C1: Reload production summary
     Dim i As Long
-    For i = 2 To wsProd.Cells(wsProd.Rows.Count, 1).End(xlUp).Row
+    For i = 3 To wsProd.Cells(wsProd.Rows.Count, 1).End(xlUp).Row
         If Format(wsProd.Cells(i, 1).Value, "yyyy-mm-dd") = Format(Range("B1").Value, "yyyy-mm-dd") And _
            CStr(wsProd.Cells(i, 2).Value) = CStr(Range("B2").Value) Then
             Range("W3:AN3").Value = wsProd.Range(wsProd.Cells(i, 3), wsProd.Cells(i, 22)).Value
@@ -56,7 +58,7 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     ' STEP C2: Reload delay rows
     Dim loadRow As Long
     loadRow = FIRSTROW
-    For i = 2 To wsDelay.Cells(wsDelay.Rows.Count, 1).End(xlUp).Row
+    For i = 4 To wsDelay.Cells(wsDelay.Rows.Count, 1).End(xlUp).Row
         If Format(wsDelay.Cells(i, 1).Value, "yyyy-mm-dd") = Format(Range("B1").Value, "yyyy-mm-dd") And _
            CStr(wsDelay.Cells(i, 2).Value) = CStr(Range("B2").Value) Then
             Cells(loadRow, "N").Value = loadRow - FIRSTROW + 1
