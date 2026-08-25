@@ -1,11 +1,11 @@
-Range("I4").Value = wsProd.Cells(i, 25).Value
+=SUMIFS(DB_production!Y:Y, DB_production!A:A, $B$1, DB_production!B:B, "White")
 
-Range("J4").Value = wsProd.Cells(i, 26).Value
+=SUMIFS(DB_production!Z:Z, DB_production!A:A, $B$1, DB_production!B:B, "White")
 
-Range("I5").Value = wsProd.Cells(i, 27).Value
+ =SUMIFS(DB_production!AA:AA, DB_production!A:A, $B$1, DB_production!B:B, "White")
 
-Range("J5").Value = wsProd.Cells(i, 28).Value
+=SUMIFS(DB_production!AB:AB, DB_production!A:A, $B$1, DB_production!B:B, "White")
 
-Range("I6").Value = wsProd.Cells(i, 29).Value
+ =SUMIFS(DB_production!AC:AC, DB_production!A:A, $B$1, DB_production!B:B, "White")
 
-Range("J6").Value = wsProd.Cells(i, 30).Value
+C =SUMIFS(DB_production!AD:AD, DB_production!A:A, $B$1, DB_production!B:B, "White")
