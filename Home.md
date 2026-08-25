@@ -1,17 +1,11 @@
-wsProd.Cells(dbRow, 25).Value = Range("I4").Value   ' Innova_Start (col Y = 25)
+Range("I4").Value = wsProd.Cells(i, 25).Value
 
-wsProd.Cells(dbRow, 26).Value = Range("J4").Value   ' Innova_End (col Z = 26)
+Range("J4").Value = wsProd.Cells(i, 26).Value
 
-wsProd.Cells(dbRow, 27).Value = Range("I5").Value   ' Fortuner_Start (col AA = 27)
+Range("I5").Value = wsProd.Cells(i, 27).Value
 
-wsProd.Cells(dbRow, 28).Value = Range("J5").Value   ' Fortuner_End (col AB = 28)
+Range("J5").Value = wsProd.Cells(i, 28).Value
 
-wsProd.Cells(dbRow, 29).Value = Range("I6").Value   ' CMPV_Start (col AC = 29)
+Range("I6").Value = wsProd.Cells(i, 29).Value
 
-wsProd.Cells(dbRow, 30).Value = Range("J6").Value   ' CMPV_End (col AD = 30)
-
-wsProd.Cells(dbRow, 31).Value = Range("E4").Value   ' MPV (col AE = 31)
-
-wsProd.Cells(dbRow, 32).Value = Range("E5").Value   ' SUV (col AF = 32)
-
-wsProd.Cells(dbRow, 33).Value = Range("E6").Value   ' CMPV (col AG = 33)
+Range("J6").Value = wsProd.Cells(i, 30).Value
