@@ -1,1 +1,1 @@
-=SUMIFS(DB_production!$AF:$AF, DB_production!$A:$A, $B$1, DB_production!$B:$B, "White")
+=SUMIFS(DB_production!$AG:$AG, DB_production!$A:$A, $B$1, DB_production!$B:$B, "White")
