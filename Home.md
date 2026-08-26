@@ -1,1 +1,5 @@
-=INDEX(Daily_Report!AA29:AT29, MATCH($B$1, Daily_Report!AA$2:AT$2, 0))
+wsProd.Cells(dbRow, 40).Value = Range("L2").Value   ' OT (col AN = 40)
+
+Range("L2").Value = wsProd.Cells(i, 40).Value
+
+Range("L2").ClearContents
