@@ -1,5 +1,5 @@
-wsProd.Cells(dbRow, 34).Value = Range("I7").Value   ' Body Stock at Paint (col AH = 34)
+=SUMIFS(DB_production!$U:$U, DB_production!$A:$A, $B$1, DB_production!$B:$B, "White")
 
-Range("I7").Value = wsProd.Cells(i, 34).Value
+=SUMIFS(DB_production!$U:$U, DB_production!$A:$A, $B$1, DB_production!$B:$B, "Yellow")
 
-Range("I4:J7").ClearContents
+=SUMIFS(DB_production!$U:$U, DB_production!$A:$A, $B$1, DB_production!$B:$B, "Orange")
