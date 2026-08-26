@@ -1,1 +1,1 @@
-=SUMIFS(DB_Delay!$AB:$AB, DB_Delay!$A:$A, $B$1, DB_Delay!$B:$B, "White")
+=INDEX(Daily_Report!AA29:AT29, MATCH($B$1, Daily_Report!AA$2:AT$2, 0))
